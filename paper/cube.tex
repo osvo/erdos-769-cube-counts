@@ -1,0 +1,235 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,array,enumitem}
+\usepackage[margin=26mm,headheight=14pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163458}
+\definecolor{link}{HTML}{006358}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=link,urlcolor=link,
+pdftitle={The possible numbers of pieces in a dissection of a cube into cubes},
+pdfauthor={Juan Camilo Osorio-Oviedo}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Dissections of the three-dimensional cube}
+\fancyhead[R]{\small\color{ink}J.\,C. Osorio-Oviedo}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\N}{\mathbb N}
+\newcommand{\B}{\mathcal B}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.55em}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{1.7pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{link}\textsc{Discrete geometry \quad / \quad Research manuscript \quad / \quad 31 December 2026}}\par
+\vspace{12pt}
+{\LARGE\bfseries\color{ink}The possible numbers of pieces in a\\[4pt] dissection of a cube into cubes\par}
+\vspace{10pt}
+{\large Juan Camilo Osorio-Oviedo}\par
+\vspace{4pt}
+{\small AI-assisted manuscript and computation. Review status is given in Section~\ref{sec:checks}.}
+\end{center}
+\begin{abstract}
+We give a computer-assisted proof of the full table of possible numbers of positive homothetic cubes partitioning a cube in dimension three. In particular, the five counts \(31,32,42,44,47\) singled out by Hickerson are all impossible. An exterior face of small weighted cost reduces the problem to \(9\,152\) initial positions. The same argument, with modified weights, applies to a supporting plane of an arbitrary rectilinear remainder. A planar enumeration by linear equations handles arbitrary real side lengths without a mesh assumption. We provide a replay of the exclusion and Lean proofs of the constructions, minimality reduction and initial cost bound.
+\end{abstract}
+
+\sect{The table and the question}\label{sec:table}
+Write \(k\in\D\) if \([0,1)^3\) is a disjoint union of \(k\) sets \(a+[0,s)^3\) with \(s>0\).
+This is equivalent to using closed cubes with disjoint interiors. For example, to recover the half-open convention, approach any point of \([0,1)^3\) by a sufficiently small positive displacement in all three coordinates. The displaced point lies in the interior of a unique cube. Only finitely many boundary planes are involved. We allow repetitions of a size, partial face contacts and arbitrary junctions.
+
+\begin{theorem}\label{thm:main}
+Let
+\[
+ A=\{1,8,15,20,22,27,29,34,36,38,39,41,43,45,46\}.
+\]
+Then \(\D=A\cup\{k\in\N:k\ge48\}\). Thus exactly 32 positive integers fail to occur.
+\end{theorem}
+
+Erd\H{o}s \cite[\S II, p.~199]{erdos} attributes the dissection question to Hadwiger and records Meier's conjecture that the inclusive threshold in dimension three is 48. The proposed table has long circulated \cite{gardner,mathworld,oeis}. Hickerson \cite{hick} raised the question of its proof and identified five exclusions sufficient to settle it. Indeed, if \(F=\{31,32,42,44,47\}\), then
+\[
+ \{1,\ldots,47\}\setminus A
+ =\{f-a+1:f\in F,\ a\in A,\ a\le f\}.
+\]
+The identity follows by direct substitution. The operation \(a,b\mapsto a+b-1\) preserves admissibility by refining one piece.
+
+Ivaj \cite{ivaj} has already presented a computer-assisted argument for 47 with arbitrary positive side lengths, hence for the threshold, and has treated restricted size sets. We give that work precedence for the threshold claim. Even with the constructions, the 47 exclusion alone does not yield all four other exclusions by refinement. For example, moving from 44 or 42 to 47 would require a refinement into four or six pieces. Our calculation covers all counts at once and does not assume any exclusion from the literature. The question of the asymptotic growth of the threshold in dimension \(d\) is separate.
+
+\sect{Constructions and minimality}
+For clarity we detail the familiar positive part \cite{hick,prather}. Cutting a cube into octants increases the number by seven. A corner cube of side 2 in a board of side 3, with unit cubes elsewhere, gives 20. A corner cube of side 3 in a board of side 4 gives 38. Refining a tile of a 20-piece example by another copy gives 39. Starting at \(1,20,38,39\) and adding sevens gives every member of \(A\) and also \(48,50,52,53\).
+\begin{itemize}
+\item For 49, partition a board of side 6 into slabs of thickness \(3,2,1\), respectively. Fill each slab with cubes of side its thickness, giving \(4+9+36\).
+\item For 51, use four cubes of side 3 in one half of the same board. Split the remaining \(3\times6\times6\) into \(3\times2\times6\) and \(3\times4\times6\). The former takes three twos and twelve units by splitting the first side into 2 and 1. Split the latter along its last side into lengths 2 and 4. The two resulting boxes take two twos and eight units, and one three and twenty-one units, respectively. The sum is \(4+15+10+22\).
+\item For 54, divide a board of side 8 into octants. Keep six cubes of side 4 and combine two adjacent octants into a \(4\times4\times8\) box. Cut this into layers of thickness \(3,3,2\). Each thicker layer takes a three and twenty-one units. The last takes four twos.
+\end{itemize}
+Rescaling gives all seven consecutive counts from 48 to 54 and hence the entire tail.
+
+\begin{lemma}\label{lem:min}
+If Theorem~\ref{thm:main} fails, choose a least admissible \(k\le47\) outside \(A\). In every such tiling, any proper subcube filled by a subcollection of tiles contains only one tile of that subcollection.
+\end{lemma}
+\begin{proof}
+For a subcollection of size \(r\ge2\) filling a proper subcube, rescaling it and collapsing it give \(r,k-r+1\in\D\). Both numbers are smaller than \(k\), so they belong to \(A\). Direct inspection gives \(a+b-1\in A\) whenever \(a,b\in A\) and \(a+b-1\le47\), a contradiction.
+\end{proof}
+
+\sect{A supporting plane of small cost}\label{sec:cost}
+Charge an exterior square one if it meets the perimeter of its face in a segment and two otherwise. The cost \(B\) is the sum on that face. A tile meeting only one exterior face contributes two in all, as does one meeting two faces. Each of the eight distinct corner tiles contributes three. These are all the possibilities for a boundary tile since \(k>1\). If \(i\) tiles are interior, then
+\[
+ \sum_{\text{six faces}}B=2k+8-2i\le102.
+\]
+Thus some face costs at most 17, and its four corners give cost at least four. By a symmetry it can be put on the bottom in any one representative of its planar symmetry class. Its squares determine the whole layer of cubes incident with that face, including their depths.
+
+We keep every remaining rectilinear set on a Cartesian grid with positive cell widths. Two occupied cells are adjacent if they share a two-dimensional face. The components of this graph may be solved separately. Indeed, intersect the interior of any remaining tile with the grid. The positive-volume cells met by the tile form a connected Cartesian block. Boundaries of cells have zero volume and the common half-open convention recovers exact coverage. Conversely a separate tiling of each component gives a tiling of their union. A cubical component after the initial placement has to count as one by Lemma~\ref{lem:min}.
+
+\begin{lemma}\label{lem:small}
+Let \(U\) be a nonempty component with a tiling by at most \(M\) cubes. Write \(L\) for the shortest side of its bounding box and \(C\) for the number of box corners occupied by \(U\), counting incident cells with multiplicity over the corners. The following charges give some supporting plane of cost at most
+\[
+                 \left\lfloor(2M+C)/6\right\rfloor .
+\]
+For a tile of side less than \(L\), use the original rule on each box face it meets, with the perimeter of the entire box face. For a tile of side \(L\), charge one on each of the two faces perpendicular to a uniquely shortest axis if there is one. All its other charges are zero.
+\end{lemma}
+\begin{proof}
+A tile shorter than \(L\) meets at most one of each pair of opposite box faces. Its total charge is at most two unless it occupies a corner, when its total is three. There are at most \(C\) such tiles. A tile of side \(L\) pays at most two. Sum and average.
+\end{proof}
+
+On any one supporting plane take the occupied footprint just inside the box. It is a union of whole square faces of the incident cubes, since there are only finitely many depths. Denote its area by \(S\), and its containing rectangle by \(W\times H\). A square of side \(L\) costs one exactly when \(L<\min(W,H)\), and otherwise costs zero. There are at most \(\lfloor S/L^2\rfloor\) such squares. The total number of squares is at least this same integer. This lower bound may also be compared with the cost budget when every square costs at least one.
+
+
+\sect{Exhausting a footprint over the reals}\label{sec:planar}
+The initial square is integral. Each later footprint will have rational boundary positions by the argument below, so we can clear denominators. In each vertical column of the plane, put the entire missing bottom interval into an initial step function of filled heights, called the skyline. Treat every other missing interval times its column width as a prescribed rectangle, joining consecutive ones with identical vertical span. The prescribed rectangles are disjoint and cost nothing. Their position and dimensions are fixed. This represents even a disconnected footprint with holes.
+
+\paragraph{The sweep.}
+A run is a maximal interval of constant current height. The width is always \(W\). Unless the whole rectangle is full, take the rightmost run lower than both its neighbours, ignoring a missing neighbour. Such a run is found by following the strictly increasing final chain backwards. Its lower-left corner is denoted by \((x,y)\), where \(y\) is the current filled height. In any completion a single piece covers a sufficiently small open rectangle immediately above and to the right of that corner. The piece starts at the corner. Indeed, the higher run on the left or the wall blocks extension to the left, and the current floor or the bottom wall blocks downward extension. It cannot cross the right endpoint of this run, by the higher neighbour or the right wall. This applies both to a square and to a prescribed rectangle.
+
+The search tries each unused prescribed rectangle with this origin, and also a square with a new positive side variable \(t\le L\). For either type of piece it branches as follows.
+\begin{enumerate}
+\item Compare the right endpoint with the run end and the top with \(H\), allowing equality or strict inequality below.
+\item Compare the new height with the left neighbour if present. If the entire run was used, also compare with the right neighbour when present. Include all three signs allowed by the top and full-run information, merging neighbours of equal height.
+\item For a square, determine whether \(t=L\). When \(W=L\) or \(H=L\), spanning the corresponding opposite walls decides this. Otherwise branch on equality and strict inequality. Charge the square according to Section~\ref{sec:cost}.
+\end{enumerate}
+The new skyline fills exactly the previous region and the new piece. Completion requires height \(H\) everywhere and use of every prescribed rectangle. In particular no perturbation convention at a four-way junction is needed. We limit the number of squares, their total cost and the number of side-\(L\) squares as above. On the initial unit square the single spanning square is the only exceptional output. All other squares there cost at least one, so there can be at most 17 of them.
+
+\begin{lemma}\label{lem:rigid}
+On every realizable completed branch, the linear equations determine all the side variables uniquely over the reals. Their solution is rational.
+\end{lemma}
+\begin{proof}
+All new coordinates are obtained by addition of sides or by fixed coordinates. Every comparison has been split into an equality or a strict sign. If the equations admitted a nonzero null vector, every strict sign would persist for a sufficiently small displacement in that direction, of either sign. Replaying the steps still fills the rectangle with the same fixed parts. Thus the sum of squared variable sides is constant on an open interval, whereas its quadratic coefficient is the positive sum of the squared velocities. This proves full column rank. The data and equations are rational.
+\end{proof}
+
+\paragraph{Linear tests.}
+A state stores each side as an affine form in a subset of the side variables with common positive denominator \(D\). A new equality with coefficient row \(b/D\) and a nonzero pivot \(b_j\) of positive sign replaces every numerator row \(v\) by
+\[
+                 (b_j v-v_j b)/D
+\]
+with column \(j\) deleted and new common denominator \(b_j\). This is substitution. Division is checked for exactness, with failure terminating the computation. An equation with all variable coefficients zero requires zero constant. A strict inequality must have positive maximum gap on the closed free box \([0,L]^f\). With one free variable, the intersection of all the tested open half-lines with the box must have positive length. The variables have \(L>0\), and the inequalities in this test are strict. Partial systems may be kept even when infeasible. At a complete leaf the program checks every sign and requires zero free variables.
+
+At a fixed origin \((x,y)\), a prescribed rectangle \([a,b)\times[c,d)\) with \(x<b,\ y<d\) forces
+\(t\le\max(a-x,c-y)\) for a new square, by disjointness. If the right side is nonpositive only a prescribed placement can work. An unused rectangle with a different fixed origin cannot be placed at this step.
+
+\paragraph{Two bounds for unfinished skylines.}
+First count the unfinished runs having a higher neighbour on their left or abutting the left wall. Each needs a distinct subsequent piece at its left endpoint, by the corner argument. The right-hand version gives another lower bound. Take the maximum, subtract the number of unused prescribed rectangles and truncate below at zero. Compare this with the remaining square allowance and with the remaining cost plus the allowance for zero-cost squares.
+
+Second, let \(R\) count unfinished runs of strictly positive height. A move can reduce \(R\) by at most two. A loss of two requires a whole positive unfinished run merging with two positive unfinished neighbours. An ordinary square doing this is internal and costs two. A placement on the bottom loses at most one. A prescribed rectangle may be allowed two losses. A side-\(L\) square charged one may be allowed one extra loss beyond its charge. Among the zero-cost squares, if \(H=L\), each joins bottom to ceiling and cannot decrease \(R\). Otherwise \(W=L\), so such a square requires a flat full-width floor. It can reduce \(R\) only at completion and by at most one in total. Since the final value is zero, the resulting allowances bound \(R\) from above. These two tests are the functions \texttt{required} and \texttt{raised} in \texttt{sweep.hpp}.
+
+\sect{The spatial recursion}\label{sec:spatial}
+Given a component \(U\) and a cap \(M\), compute a set of candidate tile counts up to \(M\). We need to retain only counts witnessed by a tiling containing no composite subcube, as in Lemma~\ref{lem:min}. In particular a nonempty cubical component returns \(\{1\}\) if permitted by the cap. A noncubical component requires at least two cubes.
+
+For every one of the six box faces, form the footprint and take a planar orientation with few prescribed rectangles. Enumerate all its tilings subject to Lemma~\ref{lem:small} and cap \(M\). Lift each square to a cube inward from the supporting plane. Refine the grid by all the endpoints and erase the cubes one at a time, rejecting the placement if any cell to be erased is missing. Removing \(h\) cubes leaves a cap of \(M-h\). Split the remainder into components and add their returned counts in every possible way within that cap. The empty sum is zero. Add \(h\) to each resulting count and take the union over the placements.
+
+\begin{prop}\label{prop:correct}
+For every initial face in a least counterexample, the recursion started after removing its layer retains the remaining number of tiles.
+\end{prop}
+\begin{proof}
+Use induction on the cap for any component tiled by a subcollection of such a counterexample. The cubical and empty cases hold by minimality and convention. Otherwise Lemma~\ref{lem:small} gives a face whose actual footprint tiling is within budget. The corner argument follows that tiling through the sweep, and Lemma~\ref{lem:rigid} recovers its exact squares. The lifts coincide with actual cubes and pass erasure. Every nonempty footprint has \(h\ge1\). Induction applies to the new components, and summing their counts recovers the given count. Apply this also to the components of the first remainder.
+\end{proof}
+
+\paragraph{Storage and caps.}
+Remove empty margins and fuse consecutive parallel slabs with identical occupancy arrays. Neither operation changes the occupied set up to translation. Divide all lengths by their common divisor, and take the lexicographically least encoding over the 48 signed permutations of the axes. Each encoding starts with the three grid dimensions, then the ordered widths in each direction, then occupancy bits in blocks of 60. The dimensions determine the length of the last block. This injective record up to symmetry and scale permits exact memoization and concatenation. The search may skip a repetition of the same ordered child keys with the same \(h\). The footprint cache uses the normalized \(W,H,L\), the skyline and the prescribed rectangles. A larger catalogue can be filtered by cost and tile count.
+
+Caching the counts for a larger cap and restricting to a smaller cap preserves every necessary count, since the assertion is for \emph{all} counts up to the cap. When summing component counts we may subtract the sum of lower bounds for the later components and the smallest surviving subtotal for earlier components from the available budget. All answers use one bit per count and set addition uses shifts and bitwise union. High bits may be discarded because no later summand is negative.
+
+\sect{A lower bound along lines}\label{sec:lines}
+We spell out the pruning in \texttt{Region::lower}. At an interior point \(z\) of an occupied grid cell, let \(h(z)\) be the minimum of \(L\) and the lengths of the three connected occupied intervals along the coordinate lines through \(z\). Each interval length is constant within a cell. If \(s(z)\) is the side of the covering cube, then \(s(z)\le h(z)\) almost everywhere. The number of cubes equals
+\[
+                        \int_U s(z)^{-3}\,dz .
+\]
+For a generic line parallel to a chosen axis, fix a maximal occupied interval of length \(D\). A partition into tile intervals of lengths \(t_1,\ldots,t_m\) gives a line integral of \(\sum_i t_i^{-2}\). Each \(t_i\) is bounded by \(h\) throughout its interval except at breakpoints.
+
+Starting at the left end, take the longest prefix satisfying this bound on its own length and repeat. Let \(r\) be the number of pieces obtained. This gives \(r\le m\). In fact, the furthest admissible endpoint is nondecreasing with the starting position, because taking a suffix preserves admissibility. Induction compares the greedy endpoints with any partition. For the step function \(h\), keep the smallest cap encountered. Stop before entering a cell if the length already accumulated reaches its cap, or at the starting position plus the running minimum if that point falls inside the current cell. Thus the endpoints are computed exactly.
+
+By convexity the line integral is at least \(r^3/D^2\). Let \(h_0\) be the minimum cap on positive-length pieces of this interval. If \(r\ge2\) and \(h_0<D/r\), at least one tile interval has length \(x\le h_0\). The others have total length \(D-x\), so a further bound is
+\[
+ \frac{1}{x^2}+\frac{(r-1)^3}{(D-x)^2}
+ \ \ge\ \frac{1}{h_0^2}+\frac{(r-1)^3}{(D-h_0)^2}.
+\]
+The function on the left decreases up to \(D/r\). Use the maximum of the applicable bounds and the integral of \(h^{-3}\) on the interval. Multiply by the area of the transverse grid cell and sum over intervals and cells. Each of the three directions gives a lower bound separately. The total number of intervals required on any single line is also a lower bound since a cube meets a line in one interval. The program rounds positive rational contributions down to multiples of \(10^{-5}\) and takes the ceiling only after summation, which is safe for an integer target.
+
+
+\sect{Finite calculation and conclusion}\label{sec:checks}
+The two programs use C++20 with integer arithmetic. The file \texttt{faces.cpp} generates the initial list. The number of oriented records is \(71\,715\), including the one trivial square. Removing it and taking the least sorted list of triples \((x,y,t)\) under planar rotations and reflections leaves \(9\,152\) representatives. The largest initial denominator in lowest common scale is 42, an output of the sweep. Table~\ref{tab:data} shows the counts.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{r rr@{\qquad}r rr}
+\toprule
+Cost & Oriented & Orbits & Cost & Oriented & Orbits\\
+\midrule
+4&1&1&11&196&25\\
+5&0&0&12&538&81\\
+6&4&1&13&1\,184&151\\
+7&4&1&14&2\,945&404\\
+8&20&4&15&6\,924&872\\
+9&32&4&16&17\,571&2\,301\\
+10&95&17&17&42\,200&5\,290\\
+\bottomrule
+\end{tabular}
+\caption{Initial nontrivial faces by cost. Both columns of counts exclude the trivial square.}
+\label{tab:data}
+\end{table}
+
+For each representative \texttt{count.cpp} removes the associated cubes, sums the candidate counts on the residual components, and shifts by the number placed. Of these \(9\,152\) masks of \emph{total} counts, 933 are nonzero. The entries below give the number of masks containing each bit that occurs.
+\[
+\begin{array}{c|rrrrrrr}
+ k & 8&15&20&22&27&29&34\\ \hline
+ \#&1&3&2&15&23&97&179\\[3pt]
+ k &36&38&39&41&43&45&46\\ \hline
+ \#&104&1&64&331&108&19&602
+\end{array}
+\]
+There is no bit outside \(A\). A retained bit is needed only as a possible count. The table does not enumerate spatial tilings.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+A smallest counterexample would have a supporting face on the initial list, after a symmetry. Proposition~\ref{prop:correct} forces its count to occur in the corresponding mask. The finite calculation excludes every such count. The constructions give the reverse inclusion.
+\end{proof}
+
+\paragraph{Reproduction.}
+From the accompanying source directory, run
+\begin{quote}\small
+\texttt{python3 replay.py --full --work new-run --jobs 4}
+\end{quote}
+on Linux with GCC and a new working directory. The script builds both programs, compares the oriented list and the representatives, then processes 32 disjoint ranges with endpoints from 0 to \(9\,152\). Every exit code, final range marker, record and mask is checked. The shorter \texttt{--records} option checks consistency only. The proof requires the actual enumeration. The supplied files include a map from the mathematical steps to the implementation.
+
+The calculation used GCC 13.3, assertions and runtime checks for signed overflow and array bounds. The programs terminate on detected capacity failures or nonexact division. In particular, a capacity is never a reason to prune a mathematical case. Products for elimination and the integral bounds use signed 128-bit integers. In the spatial ranges the largest observed numbers of simultaneous sweep steps, runs, holes and free parameters were \(16,14,4,10\), respectively. We recorded \(1\,472\,041\,873\) spatial sweep nodes over the 32 ranges, separate from the \(66\,033\,127\) initial sweep nodes. The exact number of visits can depend on the division into ranges and the cache policy.
+
+\paragraph{Checks and limitations.}
+A second spatial program using the opposite choice of trough and different elimination and grid routines returned the same masks at all representatives. It shares the mathematical reduction. A separate electrical-network calculation reproduced all oriented initial faces. That auxiliary calculation uses a numerical prefilter and plays no role in the proof. The optional controls also compare small planar instances with a direct integer search and test the line bound on explicit cubings.
+
+The Lean files prove the positive part for real half-open cubes, Lemma~\ref{lem:min} in its minimal-counterexample form, and the existence of an initial face of charge at most 17. Lean does not certify the C++ calculation or the complete theorem. The proof is computer-assisted and relies on the stated finite execution.
+
+\paragraph{Authorship and review.}
+Juan Camilo Osorio-Oviedo directed the research and suggested methodological sources. OpenAI Codex developed and wrote the arguments and code, ran the computations and prepared this paper. Separate AI contexts performed critical review and an independent planar calculation. No human verification or peer review is claimed. This paper claims neither discovery of the numerical table nor priority for the exclusion of 47.
+
+\begin{thebibliography}{9}\small
+\bibitem{erdos} P. Erd\H{o}s, \href{https://www.renyi.hu/~p_erdos/1974-27.pdf\#page=3}{Remarks on some problems in number theory}, \emph{Mathematica Balkanica} \textbf{4} (1974), 197--202, \S II.
+\bibitem{gardner} M. Gardner, \emph{Fractal Music, Hypercards and More}, W. H. Freeman, New York, pp.~297--298.
+\bibitem{hick} D. Hickerson, \href{https://oeis.org/A014544/a014544.txt}{Further comments on A014544}, 1 and 10 November 2007, including the 1947 problem discussion.
+\bibitem{ivaj} Ivaj, \href{https://github.com/Ivaj1/erdos-769-cube-dissection/blob/4f4565859d1b8fc33e2d70772e3c6db16c37f970/SOLUTION.md}{A computer-assisted proof of the three-dimensional threshold}, public manuscript and code, December 2026. See also the linked restricted-size results.
+\bibitem{oeis} OEIS Foundation Inc., \href{https://oeis.org/A014544}{A014544} and \href{https://oeis.org/A353935}{A353935}, \emph{The On-Line Encyclopedia of Integer Sequences}.
+\bibitem{prather} B. Prather, \href{https://arxiv.org/abs/1910.06206}{Hypercubic self-tilings}, arXiv:1910.06206 (2019), \S4.
+\bibitem{mathworld} E. W. Weisstein, \href{https://mathworld.wolfram.com/CubeDissection.html}{Cube Dissection}, \emph{MathWorld --- A Wolfram Web Resource}.
+\end{thebibliography}
+\end{document}
